@@ -3,6 +3,8 @@
 Goal: show the **whole pipeline working for real** — from an HR row in a Sheet to an AI
 decision and a booked Meet interview — in under 3 minutes.
 
+> Presenting live instead of recording? Use the [5-minute live demo script](LIVE-DEMO.md).
+
 ## Before recording (10 min)
 1. Start the server if it's stopped (AWS → EC2 → Instances → `ai-screener` → **Start**).
 2. Open these tabs, in this order:
