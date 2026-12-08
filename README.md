@@ -66,7 +66,7 @@ flowchart LR
 ## n8n workflows
 
 All six workflows are generated from code (`scripts/n8n_workflows.py`) and run on the live server.
-Screenshots from the n8n editor:
+Screenshots from the n8n editor (presenting the project? see the [5-minute live demo script](docs/LIVE-DEMO.md)):
 
 | | |
 |---|---|
@@ -157,7 +157,7 @@ Invoke-RestMethod http://localhost:8000/health
 ```
 
 Guides: [Vapi setup](vapi/README.md) · [Deploy to AWS](deploy/README.md) ·
-[Demo video script](docs/DEMO.md) · [5-minute live demo](docs/LIVE-DEMO.md) · [Build log](PROGRESS.md)
+[Demo script](docs/DEMO.md) · [Build log](PROGRESS.md)
 
 ## Tests
 
