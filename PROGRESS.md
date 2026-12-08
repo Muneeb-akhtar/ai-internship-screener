@@ -208,6 +208,12 @@ Running record of the build so any new session (human or AI) can pick up where w
 - Release https://github.com/Muneeb-akhtar/ai-internship-screener/releases/tag/v1.0.0. CI green on main; live site healthy.
 - The owner's home IP changed → SSH is blocked by `screener-sg` (site + auto-deploy unaffected). To SSH: set the rule to "My IP".
 
+### 2026-12-08: n8n Google credentials expired; project docs
+- n8n's Google OAuth credentials (`Google Sheets (screener)`, `Gmail (screener)`) had expired, which caused
+  2,000+ failed workflow runs until they were reconnected through the SSH-tunnelled editor on 2026-12-08.
+  Root cause: the OAuth app is still in Testing mode (7-day refresh tokens). Fix steps: `docs/OPERATIONS.md`.
+- Added `CLAUDE.md`, `docs/ARCHITECTURE.md` and `docs/OPERATIONS.md` so new sessions have the full picture.
+
 ### Next steps (optional, owner)
 1. Owner records the 2–3 min demo video (docs/DEMO.md), uploads it unlisted → put the link in README.
 2. Owner: Budget alert + optionally regenerate the DuckDNS token.
