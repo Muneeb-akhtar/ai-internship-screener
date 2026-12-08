@@ -146,7 +146,8 @@ Invoke-RestMethod http://localhost:8000/health
 ```
 
 Guides: [Vapi setup](vapi/README.md) · [Deploy to AWS](deploy/README.md) ·
-[Demo script](docs/DEMO.md) · [Build log](PROGRESS.md)
+[Demo script](docs/DEMO.md) · [Build log](PROGRESS.md) ·
+[Architecture](docs/ARCHITECTURE.md) · [Operations runbook](docs/OPERATIONS.md)
 
 ## Tests
 
