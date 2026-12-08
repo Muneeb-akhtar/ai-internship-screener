@@ -63,6 +63,17 @@ flowchart LR
    - **< 20 or not available → kind rejection** email (LLM-drafted, template fallback).
    - **Too short / no consent → incomplete:** a new link is sent once.
 
+## n8n workflows
+
+All six workflows are generated from code (`scripts/n8n_workflows.py`) and run on the live server.
+Screenshots from the n8n editor:
+
+| | |
+|---|---|
+| <img src="docs/images/n8n-1-invite.png" alt="n8n workflow 1: Invite new candidates" width="420"><br>**1 · Invite new candidates** – every 5 min, reads `New` rows, creates a signed interview link, sends the invite (email, or WhatsApp when enabled) and marks the row `Invited`. | <img src="docs/images/n8n-2-vapi-evaluate.png" alt="n8n workflow 2: Vapi end-of-call to evaluate" width="420"><br>**2 · Vapi end-of-call → evaluate** – verifies the Vapi webhook secret (401 if wrong), finds the candidate, marks them `Called` and sends the transcript to the LangGraph agent (`/evaluate`). |
+| <img src="docs/images/n8n-3-hr-review.png" alt="n8n workflow 3: HR review reply to resume agent" width="420"><br>**3 · HR review → resume agent** – HR's Approve/Reject click is forwarded to `/review`, which resumes the paused agent; if that fails, HR is told. | <img src="docs/images/n8n-4-whatsapp-inbound.png" alt="n8n workflow 4: Inbound WhatsApp messages" width="420"><br>**4 · Inbound WhatsApp messages** – the API plans a reply to incoming WhatsApp messages and n8n sends it (WhatsApp is built but switched off by default). |
+| <img src="docs/images/n8n-5-process-result.png" alt="n8n workflow 5: Process evaluation result" width="420"><br>**5 · Process evaluation result** – shared sub-workflow: routes the agent's result to the Sheet update, candidate/HR emails, WhatsApp, or a one-time re-invite for incomplete calls. | <img src="docs/images/n8n-6-reminders.png" alt="n8n workflow 6: Reminders and expiry" width="420"><br>**6 · Reminders and expiry** – every hour, checks invited candidates' link status, sends one reminder if the link is unopened after 24 h, and marks expired links `No response`. |
+
 ## The Screening Decision Agent (LangGraph)
 
 ```mermaid
@@ -146,7 +157,7 @@ Invoke-RestMethod http://localhost:8000/health
 ```
 
 Guides: [Vapi setup](vapi/README.md) · [Deploy to AWS](deploy/README.md) ·
-[Demo script](docs/DEMO.md) · [Build log](PROGRESS.md)
+[Demo video script](docs/DEMO.md) · [5-minute live demo](docs/LIVE-DEMO.md) · [Build log](PROGRESS.md)
 
 ## Tests
 
